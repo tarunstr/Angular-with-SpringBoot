@@ -15,6 +15,7 @@ export class Todo{
 
 
 @Component({
+  standalone: false,
   selector: 'app-listtodos',
   templateUrl: './listtodos.component.html',
   styleUrls: ['./listtodos.component.css']
@@ -27,7 +28,7 @@ export class ListtodosComponent implements OnInit {
 todos=[
   new Todo(1,'Defining constructor',true,new Date()),
   new Todo(2,'This is it',false,new Date()),
-  new Todo(2,'Another Day',false,new Date())
+  new Todo(3,'Another Day',false,new Date())
   // {id:1,description:'learn to fly'},
   // {id:2,description:'learn to talk'}
 ]
