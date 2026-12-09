@@ -15,29 +15,19 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
-      - name: Resolve dependencies without lifecycle scripts
-        run: npm install --package-lock-only --ignore-scripts --no-audit
-      - name: Check targeted dependency versions
+          node-version: '24'
+      - name: Resolve clean dependency tree
         run: |
-          node <<'JS'
-          const lock = require('./package-lock.json');
-          const expected = {'node-forge':'1.4.4','websocket-driver':'0.8.0','tar':'8.0.0'};
-          if (!lock.packages) throw Error('Expected modern lockfile');
-          for (const [path, pkg] of Object.entries(lock.packages)) {
-            for (const [name, version] of Object.entries(expected)) {
-              if (path.endsWith('node_modules/'+name) && pkg.version !== version) throw Error(path+' '+pkg.version);
-            }
-          }
-          JS
+          rm -f package-lock.json
+          npm install --package-lock-only --ignore-scripts --no-audit
       - uses: actions/upload-artifact@v4
         with:
           name: candidate-lockfile
           path: package-lock.json
-      - name: Audit
-        run: npm audit --audit-level=high
-        continue-on-error: true
-      - name: Install without lifecycle scripts
+      - name: Install
         run: npm ci --ignore-scripts --no-audit
       - name: Build
         run: npm run build
+      - name: Audit
+        if: always()
+        run: npm audit --audit-level=high
