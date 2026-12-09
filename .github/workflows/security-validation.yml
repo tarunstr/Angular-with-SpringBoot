@@ -1,0 +1,43 @@
+name: Security validation
+on:
+  push:
+    branches: ['fix/dependency-security']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Resolve dependencies without lifecycle scripts
+        run: npm install --package-lock-only --ignore-scripts --no-audit
+      - name: Check targeted dependency versions
+        run: |
+          node <<'JS'
+          const lock = require('./package-lock.json');
+          const expected = {'node-forge':'1.4.4','websocket-driver':'0.8.0','tar':'8.0.0'};
+          if (!lock.packages) throw Error('Expected modern lockfile');
+          for (const [path, pkg] of Object.entries(lock.packages)) {
+            for (const [name, version] of Object.entries(expected)) {
+              if (path.endsWith('node_modules/'+name) && pkg.version !== version) throw Error(path+' '+pkg.version);
+            }
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate-lockfile
+          path: package-lock.json
+      - name: Audit
+        run: npm audit --audit-level=high
+        continue-on-error: true
+      - name: Install without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit
+      - name: Build
+        run: npm run build
