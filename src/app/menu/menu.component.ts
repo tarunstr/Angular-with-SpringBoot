@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { HardcodeauthenticationService } from '../service/hardcodeauthentication.service';
 
 @Component({
+  standalone: false,
   selector: 'app-menu',
   templateUrl: './menu.component.html',
   styleUrls: ['./menu.component.css']
@@ -9,7 +10,7 @@ import { HardcodeauthenticationService } from '../service/hardcodeauthentication
 export class MenuComponent implements OnInit {
   // isUserLoggedIn : boolean =false;
 
-  constructor(private hardcodeauthenicationservice: HardcodeauthenticationService) { }
+  constructor(public hardcodeauthenicationservice: HardcodeauthenticationService) { }
 
   ngOnInit() {
     // this.isUserLoggedIn=this.hardcodeauthentication.isUserLoggedIn();
