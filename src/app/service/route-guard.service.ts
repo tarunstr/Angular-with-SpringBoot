@@ -1,32 +1,16 @@
 import { Injectable } from '@angular/core';
-import { ActivatedRouteSnapshot, Router, RouterStateSnapshot } from '@angular/router';
-import { CanActivate } from '@angular/router';
+import { ActivatedRouteSnapshot, Router, RouterStateSnapshot, CanActivate } from '@angular/router';
 import { HardcodeauthenticationService } from './hardcodeauthentication.service';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class RouteGuardService implements CanActivate {
+  constructor(private router: Router, private auth: HardcodeauthenticationService) {}
 
-  constructor( private router :Router,
-    private hardcodeauthenticationService: HardcodeauthenticationService) { }
-
-
-  //checks whether user is loggedin or not 
-  // if logged in-returns true
-  canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
-if(this.hardcodeauthenticationService.isUserLoggedIn())
-
-{
-  this.router.navigate(['login']);
-
-  return true;
-  
-}
-else{
-return false;  
-}
-
-}
-
+  canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean {
+    if (this.auth.isUserLoggedIn()) {
+      return true;
+    }
+    this.router.navigate(['login']);
+    return false;
+  }
 }
