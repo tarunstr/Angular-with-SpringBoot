@@ -1,5 +1,5 @@
 import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
+import { NgModule, provideZonelessChangeDetection } from '@angular/core';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -28,7 +28,7 @@ import { LogoutComponent } from './logout/logout.component';
     AppRoutingModule,
     FormsModule
   ],
-  providers: [],
+  providers: [provideZonelessChangeDetection()],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
