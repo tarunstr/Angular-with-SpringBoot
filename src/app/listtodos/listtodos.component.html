@@ -18,7 +18,7 @@
     <!-- for(Todo todo:todos) forloop method-->
     <!-- here declaring variable todo of type todos keyword(of)-->
     
-    <tr *ngFor="let todo of todos">
+    @for (todo of todos; track todo.id) { <tr>
       
       <td>{{todo.description}}</td>
       <td>{{todo.targetDate | date}}</td>
@@ -26,9 +26,8 @@
       
       
 
-    </tr>
-
-  </tbody>
+    </tr> }
+</tbody>
 
 </table>
 
