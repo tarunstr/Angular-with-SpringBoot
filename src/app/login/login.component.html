@@ -2,7 +2,7 @@
 
 <div class="container">
 
-    <div class="alert alert-warning" *ngIf='InvalidLogin'>{{errormsg}}</div>
+    @if (InvalidLogin) { <div class="alert alert-warning">{{errormsg}}</div> }
     <!-- <small *ngIf='InvalidLogin'>{{ errormsg }}</small> -->
 
 <div>
