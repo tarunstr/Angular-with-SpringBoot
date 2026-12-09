@@ -6,6 +6,7 @@ import { ActivatedRoute } from '@angular/router';
 //in angular is it called DECORATOR
 //under these are called attributes
 @Component({
+  standalone: false,
   selector: 'app-welcome',
   templateUrl: './welcome.component.html',
   styleUrls: ['./welcome.component.css']
